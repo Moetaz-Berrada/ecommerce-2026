@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nos Produits - Our Store{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+    <h1 class="mb-4">Nos Produits</h1>
+
+    {% if products is empty %}
+        <div class="alert alert-info">
+            Aucun produit disponible pour le moment. Revenez bientôt !
+        </div>
+    {% else %}
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            {% for product in products %}
+                <div class="col">
+                    <div class="card h-100">
+                        {% if product.image %}
+                            <img src="{{ asset('images/products/' ~ product.image) }}" class="card-img-top" alt="{{ product.name }}" style="height: 200px; object-fit: cover;">
+                        {% else %}
+                            <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                                <i class="bi bi-image text-muted" style="font-size: 3rem;"></i>
+                            </div>
+                        {% endif %}
+                        <div class="card-body">
+                            <span class="badge bg-primary mb-2">{{ product.category.name }}</span>
+                            <h5 class="card-title">{{ product.name }}</h5>
+                            <p class="card-text text-muted small">{{ product.description|slice(0, 80) }}{% if product.description|length > 80 %}...{% endif %}</p>
+                            <p class="card-text fw-bold text-success fs-5">{{ product.price|number_format(2, ',', ' ') }} €</p>
+                        </div>
+                        <div class="card-footer bg-transparent">
+                            <a href="{{ path('app_product_details', {id: product.id}) }}" class="btn btn-outline-primary w-100">
+                                <i class="bi bi-eye"></i> Voir le détail
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

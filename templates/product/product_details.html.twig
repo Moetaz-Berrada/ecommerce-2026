@@ -1,0 +1,72 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ product.name }} - Our Store{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ path('app_home') }}">Accueil</a></li>
+            <li class="breadcrumb-item">
+                <a href="{{ path('app_category_products', {id: product.category.id}) }}">{{ product.category.name }}</a>
+            </li>
+            <li class="breadcrumb-item active">{{ product.name }}</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <!-- Image -->
+        <div class="col-md-5">
+            {% if product.image %}
+                <img src="{{ asset('images/products/' ~ product.image) }}" class="img-fluid rounded shadow" alt="{{ product.name }}">
+            {% else %}
+                <div class="bg-light rounded d-flex align-items-center justify-content-center shadow" style="height: 400px;">
+                    <i class="bi bi-image text-muted" style="font-size: 5rem;"></i>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Détails -->
+        <div class="col-md-7">
+            <span class="badge bg-primary mb-2 fs-6">{{ product.category.name }}</span>
+            <h1 class="mb-3">{{ product.name }}</h1>
+
+            <p class="fs-2 fw-bold text-success mb-3">{{ product.price|number_format(2, ',', ' ') }} €</p>
+
+            <p class="text-muted mb-4">{{ product.description }}</p>
+
+            {% if product.stock > 0 %}
+                <p class="text-success mb-3">
+                    <i class="bi bi-check-circle-fill"></i>
+                    En stock ({{ product.stock }} disponibles)
+                </p>
+
+                <!-- Formulaire d'ajout au panier -->
+                {{ form_start(form) }}
+                <div class="row g-2 align-items-end mb-3">
+                    <div class="col-auto">
+                        <label for="{{ form.quantity.vars.id }}" class="form-label fw-bold">Quantité</label>
+                        {{ form_widget(form.quantity, {attr: {class: 'form-control', style: 'width: 80px;'}}) }}
+                        {{ form_errors(form.quantity) }}
+                    </div>
+                    <div class="col">
+                        {{ form_widget(form.submit, {attr: {class: 'btn btn-primary btn-lg'}}) }}
+                    </div>
+                </div>
+                {{ form_end(form) }}
+            {% else %}
+                <p class="text-danger mb-3">
+                    <i class="bi bi-x-circle-fill"></i> Rupture de stock
+                </p>
+            {% endif %}
+
+            <hr>
+
+            <a href="{{ path('app_category_products', {id: product.category.id}) }}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Retour à la catégorie
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
